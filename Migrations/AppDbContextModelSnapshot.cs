@@ -27,10 +27,10 @@ namespace t5_back.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<float?>("Stock_restant")
+                    b.Property<float?>("StockRestant")
                         .HasColumnType("REAL");
 
-                    b.Property<float?>("Stock_total")
+                    b.Property<float?>("StockTotal")
                         .HasColumnType("REAL");
 
                     b.Property<string>("Type")
@@ -54,7 +54,7 @@ namespace t5_back.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
-                    b.Property<DateTime?>("Date_debut")
+                    b.Property<DateTime?>("DateDebut")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Description")
@@ -102,7 +102,7 @@ namespace t5_back.Migrations
                         .IsRequired()
                         .HasColumnType("BLOB");
 
-                    b.Property<string>("Picture_name")
+                    b.Property<string>("PictureName")
                         .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
