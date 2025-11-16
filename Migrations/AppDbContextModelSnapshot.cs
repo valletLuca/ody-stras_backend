@@ -17,6 +17,37 @@ namespace t5_back.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.0");
 
+            modelBuilder.Entity("t5_back.Models.Equipment", b =>
+                {
+                    b.Property<Guid>("UUID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<float?>("Stock_restant")
+                        .HasColumnType("REAL");
+
+                    b.Property<float?>("Stock_total")
+                        .HasColumnType("REAL");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Unite")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("UUID");
+
+                    b.ToTable("Equipments");
+                });
+
             modelBuilder.Entity("t5_back.Models.Evenement", b =>
                 {
                     b.Property<Guid>("UUID")
@@ -46,6 +77,41 @@ namespace t5_back.Migrations
                     b.ToTable("Evenements");
                 });
 
+            modelBuilder.Entity("t5_back.Models.ImagePoint", b =>
+                {
+                    b.Property<Guid>("ImageId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("PointId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("ImageId", "PointId");
+
+                    b.HasIndex("PointId");
+
+                    b.ToTable("ImagePoints");
+                });
+
+            modelBuilder.Entity("t5_back.Models.Photo", b =>
+                {
+                    b.Property<Guid>("UUID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<byte[]>("Picture")
+                        .IsRequired()
+                        .HasColumnType("BLOB");
+
+                    b.Property<string>("Picture_name")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("UUID");
+
+                    b.ToTable("Photos");
+                });
+
             modelBuilder.Entity("t5_back.Models.Point", b =>
                 {
                     b.Property<Guid>("UUID")
@@ -59,10 +125,16 @@ namespace t5_back.Migrations
                     b.Property<DateTime>("Created")
                         .HasColumnType("TEXT");
 
-                    b.Property<Guid>("Event_ID")
+                    b.Property<Guid>("EquipmentId")
                         .HasColumnType("TEXT");
 
-                    b.Property<Guid?>("Image_ID")
+                    b.Property<int>("EquipmentQuantity")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<Guid>("EventId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("ImageId")
                         .HasColumnType("TEXT");
 
                     b.Property<float?>("Latitude")
@@ -82,25 +154,69 @@ namespace t5_back.Migrations
 
                     b.HasKey("UUID");
 
-                    b.HasIndex("Event_ID");
+                    b.HasIndex("EquipmentId");
+
+                    b.HasIndex("EventId");
 
                     b.ToTable("Points");
                 });
 
-            modelBuilder.Entity("t5_back.Models.Point", b =>
+            modelBuilder.Entity("t5_back.Models.ImagePoint", b =>
                 {
-                    b.HasOne("t5_back.Models.Evenement", "Evenement")
-                        .WithMany("Points")
-                        .HasForeignKey("Event_ID")
+                    b.HasOne("t5_back.Models.Photo", "Photo")
+                        .WithMany("ImagePoints")
+                        .HasForeignKey("ImageId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("t5_back.Models.Point", "Point")
+                        .WithMany("ImagePoints")
+                        .HasForeignKey("PointId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Photo");
+
+                    b.Navigation("Point");
+                });
+
+            modelBuilder.Entity("t5_back.Models.Point", b =>
+                {
+                    b.HasOne("t5_back.Models.Equipment", "Equipment")
+                        .WithMany("Points")
+                        .HasForeignKey("EquipmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("t5_back.Models.Evenement", "Evenement")
+                        .WithMany("Points")
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Equipment");
+
                     b.Navigation("Evenement");
+                });
+
+            modelBuilder.Entity("t5_back.Models.Equipment", b =>
+                {
+                    b.Navigation("Points");
                 });
 
             modelBuilder.Entity("t5_back.Models.Evenement", b =>
                 {
                     b.Navigation("Points");
+                });
+
+            modelBuilder.Entity("t5_back.Models.Photo", b =>
+                {
+                    b.Navigation("ImagePoints");
+                });
+
+            modelBuilder.Entity("t5_back.Models.Point", b =>
+                {
+                    b.Navigation("ImagePoints");
                 });
 #pragma warning restore 612, 618
         }
