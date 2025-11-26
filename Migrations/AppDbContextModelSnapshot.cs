@@ -121,7 +121,7 @@ namespace t5_back.Migrations
                     b.Property<DateTime>("Created")
                         .HasColumnType("TEXT");
 
-                    b.Property<Guid>("EquipmentId")
+                    b.Property<Guid?>("EquipmentId")
                         .HasColumnType("TEXT");
 
                     b.Property<int>("EquipmentQuantity")
@@ -181,8 +181,7 @@ namespace t5_back.Migrations
                     b.HasOne("t5_back.Models.Equipment", "Equipment")
                         .WithMany("Points")
                         .HasForeignKey("EquipmentId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("t5_back.Models.Event", "Event")
                         .WithMany("Points")
