@@ -60,23 +60,30 @@ namespace t5_back.Migrations
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
-                    b.Property<Guid?>("ResponsibleId")
-                        .HasColumnType("TEXT");
-
                     b.Property<DateTime?>("StartDate")
                         .HasColumnType("TEXT");
 
                     b.Property<int>("Status")
                         .HasColumnType("INTEGER");
 
-                    b.Property<Guid?>("TeamId")
+                    b.HasKey("UUID");
+
+                    b.ToTable("Events");
+                });
+
+            modelBuilder.Entity("t5_back.Models.EventTeam", b =>
+                {
+                    b.Property<Guid>("EventId")
                         .HasColumnType("TEXT");
 
-                    b.HasKey("UUID");
+                    b.Property<Guid>("TeamId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("EventId", "TeamId");
 
                     b.HasIndex("TeamId");
 
-                    b.ToTable("Events");
+                    b.ToTable("EventTeams");
                 });
 
             modelBuilder.Entity("t5_back.Models.ImagePoint", b =>
@@ -199,24 +206,19 @@ namespace t5_back.Migrations
                     b.ToTable("Teams");
                 });
 
-            modelBuilder.Entity("t5_back.Models.TeamUser", b =>
+            modelBuilder.Entity("t5_back.Models.TeamMember", b =>
                 {
                     b.Property<Guid>("TeamId")
-                        .HasColumnType("TEXT");
-
-                    b.Property<Guid>("UserId")
                         .HasColumnType("TEXT");
 
                     b.Property<Guid>("MemberId")
                         .HasColumnType("TEXT");
 
-                    b.HasKey("TeamId", "UserId", "MemberId");
+                    b.HasKey("TeamId", "MemberId");
 
                     b.HasIndex("MemberId");
 
-                    b.HasIndex("UserId");
-
-                    b.ToTable("TeamUsers");
+                    b.ToTable("TeamMembers");
                 });
 
             modelBuilder.Entity("t5_back.Models.User", b =>
@@ -241,12 +243,21 @@ namespace t5_back.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("t5_back.Models.Event", b =>
+            modelBuilder.Entity("t5_back.Models.EventTeam", b =>
                 {
+                    b.HasOne("t5_back.Models.Event", "Event")
+                        .WithMany("EventTeams")
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("t5_back.Models.Team", "Team")
-                        .WithMany("Events")
+                        .WithMany("EventTeams")
                         .HasForeignKey("TeamId")
-                        .OnDelete(DeleteBehavior.SetNull);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Event");
 
                     b.Navigation("Team");
                 });
@@ -288,31 +299,23 @@ namespace t5_back.Migrations
                     b.Navigation("Event");
                 });
 
-            modelBuilder.Entity("t5_back.Models.TeamUser", b =>
+            modelBuilder.Entity("t5_back.Models.TeamMember", b =>
                 {
                     b.HasOne("t5_back.Models.Member", "Member")
-                        .WithMany("TeamUsers")
+                        .WithMany("TeamMembers")
                         .HasForeignKey("MemberId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("t5_back.Models.Team", "Team")
-                        .WithMany("TeamUsers")
+                        .WithMany("TeamMembers")
                         .HasForeignKey("TeamId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("t5_back.Models.User", "User")
-                        .WithMany("TeamUsers")
-                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Member");
 
                     b.Navigation("Team");
-
-                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("t5_back.Models.Equipment", b =>
@@ -322,12 +325,14 @@ namespace t5_back.Migrations
 
             modelBuilder.Entity("t5_back.Models.Event", b =>
                 {
+                    b.Navigation("EventTeams");
+
                     b.Navigation("Points");
                 });
 
             modelBuilder.Entity("t5_back.Models.Member", b =>
                 {
-                    b.Navigation("TeamUsers");
+                    b.Navigation("TeamMembers");
                 });
 
             modelBuilder.Entity("t5_back.Models.Photo", b =>
@@ -342,14 +347,9 @@ namespace t5_back.Migrations
 
             modelBuilder.Entity("t5_back.Models.Team", b =>
                 {
-                    b.Navigation("Events");
+                    b.Navigation("EventTeams");
 
-                    b.Navigation("TeamUsers");
-                });
-
-            modelBuilder.Entity("t5_back.Models.User", b =>
-                {
-                    b.Navigation("TeamUsers");
+                    b.Navigation("TeamMembers");
                 });
 #pragma warning restore 612, 618
         }
