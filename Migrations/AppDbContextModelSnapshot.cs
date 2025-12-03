@@ -203,6 +203,9 @@ namespace t5_back.Migrations
                     b.Property<Guid>("EventId")
                         .HasColumnType("TEXT");
 
+                    b.Property<Guid?>("EventUUID")
+                        .HasColumnType("TEXT");
+
                     b.Property<Guid?>("ImageId")
                         .HasColumnType("TEXT");
 
@@ -226,6 +229,8 @@ namespace t5_back.Migrations
                     b.HasIndex("EquipmentId");
 
                     b.HasIndex("EventId");
+
+                    b.HasIndex("EventUUID");
 
                     b.ToTable("Points");
                 });
@@ -305,7 +310,7 @@ namespace t5_back.Migrations
             modelBuilder.Entity("t5_back.Models.Geometry", b =>
                 {
                     b.HasOne("t5_back.Models.Event", "Event")
-                        .WithMany("Geometries")
+                        .WithMany()
                         .HasForeignKey("EventId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -340,10 +345,14 @@ namespace t5_back.Migrations
                         .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("t5_back.Models.Event", "Event")
-                        .WithMany("Points")
+                        .WithMany()
                         .HasForeignKey("EventId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("t5_back.Models.Event", null)
+                        .WithMany("Points")
+                        .HasForeignKey("EventUUID");
 
                     b.Navigation("Equipment");
 
@@ -377,8 +386,6 @@ namespace t5_back.Migrations
             modelBuilder.Entity("t5_back.Models.Event", b =>
                 {
                     b.Navigation("EventTeams");
-
-                    b.Navigation("Geometries");
 
                     b.Navigation("Points");
                 });
