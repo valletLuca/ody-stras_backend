@@ -86,6 +86,46 @@ namespace t5_back.Migrations
                     b.ToTable("EventTeams");
                 });
 
+            modelBuilder.Entity("t5_back.Models.Geometry", b =>
+                {
+                    b.Property<Guid>("UUID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT")
+                        .HasJsonPropertyName("uuid");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("TEXT")
+                        .HasJsonPropertyName("created");
+
+                    b.Property<Guid>("EventId")
+                        .HasColumnType("TEXT")
+                        .HasJsonPropertyName("eventId");
+
+                    b.Property<string>("GeoJsonString")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("Modified")
+                        .HasColumnType("TEXT")
+                        .HasJsonPropertyName("modified");
+
+                    b.Property<string>("PropertiesString")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT")
+                        .HasJsonPropertyName("type");
+
+                    b.HasKey("UUID");
+
+                    b.HasIndex("EventId");
+
+                    b.ToTable("Geometries");
+                });
+
             modelBuilder.Entity("t5_back.Models.ImagePoint", b =>
                 {
                     b.Property<Guid>("ImageId")
@@ -262,6 +302,17 @@ namespace t5_back.Migrations
                     b.Navigation("Team");
                 });
 
+            modelBuilder.Entity("t5_back.Models.Geometry", b =>
+                {
+                    b.HasOne("t5_back.Models.Event", "Event")
+                        .WithMany("Geometries")
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Event");
+                });
+
             modelBuilder.Entity("t5_back.Models.ImagePoint", b =>
                 {
                     b.HasOne("t5_back.Models.Photo", "Photo")
@@ -326,6 +377,8 @@ namespace t5_back.Migrations
             modelBuilder.Entity("t5_back.Models.Event", b =>
                 {
                     b.Navigation("EventTeams");
+
+                    b.Navigation("Geometries");
 
                     b.Navigation("Points");
                 });
