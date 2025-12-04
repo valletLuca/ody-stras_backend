@@ -209,6 +209,9 @@ namespace t5_back.Migrations
                     b.Property<Guid?>("ImageId")
                         .HasColumnType("TEXT");
 
+                    b.Property<DateTime?>("InstalledAt")
+                        .HasColumnType("TEXT");
+
                     b.Property<bool>("IsValid")
                         .HasColumnType("INTEGER");
 
@@ -223,6 +226,9 @@ namespace t5_back.Migrations
 
                     b.Property<int?>("Order")
                         .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("RemovedAt")
+                        .HasColumnType("TEXT");
 
                     b.HasKey("UUID");
 
