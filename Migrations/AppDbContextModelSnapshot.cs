@@ -260,6 +260,9 @@ namespace t5_back.Migrations
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
+                    b.Property<int?>("TeamNumber")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("UUID");
 
                     b.ToTable("Teams");
