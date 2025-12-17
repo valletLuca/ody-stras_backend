@@ -163,31 +163,18 @@ namespace t5_back.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("PictureData")
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("PictureName")
-                        .HasMaxLength(255)
-                        .HasColumnType("TEXT");
-
-                    b.HasKey("UUID");
-
-                    b.ToTable("Pictures");
-                });
-
-            modelBuilder.Entity("t5_back.Models.PicturePoint", b =>
-                {
-                    b.Property<Guid>("PictureId")
-                        .HasColumnType("TEXT");
+                    b.Property<byte[]>("PictureData")
+                        .IsRequired()
+                        .HasColumnType("BLOB");
 
                     b.Property<Guid>("PointId")
                         .HasColumnType("TEXT");
 
-                    b.HasKey("PictureId", "PointId");
+                    b.HasKey("UUID");
 
                     b.HasIndex("PointId");
 
-                    b.ToTable("PicturePoints");
+                    b.ToTable("Pictures");
                 });
 
             modelBuilder.Entity("t5_back.Models.Planning", b =>
@@ -335,6 +322,9 @@ namespace t5_back.Migrations
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
+                    b.Property<int?>("TeamNumber")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("UUID");
 
                     b.HasIndex("EventId");
@@ -409,21 +399,13 @@ namespace t5_back.Migrations
                     b.Navigation("Event");
                 });
 
-            modelBuilder.Entity("t5_back.Models.PicturePoint", b =>
+            modelBuilder.Entity("t5_back.Models.Picture", b =>
                 {
-                    b.HasOne("t5_back.Models.Picture", "Picture")
-                        .WithMany("PicturePoints")
-                        .HasForeignKey("PictureId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("t5_back.Models.Point", "Point")
-                        .WithMany("PicturePoints")
+                        .WithMany("Pictures")
                         .HasForeignKey("PointId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("Picture");
 
                     b.Navigation("Point");
                 });
@@ -542,11 +524,6 @@ namespace t5_back.Migrations
                     b.Navigation("Teams");
                 });
 
-            modelBuilder.Entity("t5_back.Models.Picture", b =>
-                {
-                    b.Navigation("PicturePoints");
-                });
-
             modelBuilder.Entity("t5_back.Models.Planning", b =>
                 {
                     b.Navigation("Actions");
@@ -554,7 +531,7 @@ namespace t5_back.Migrations
 
             modelBuilder.Entity("t5_back.Models.Point", b =>
                 {
-                    b.Navigation("PicturePoints");
+                    b.Navigation("Pictures");
                 });
 
             modelBuilder.Entity("t5_back.Models.SecurityZone", b =>
