@@ -60,9 +60,6 @@ namespace t5_back.Migrations
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
-                    b.Property<Guid?>("ResponsibleId")
-                        .HasColumnType("TEXT");
-
                     b.Property<DateTime?>("StartDate")
                         .HasColumnType("TEXT");
 
@@ -72,6 +69,61 @@ namespace t5_back.Migrations
                     b.HasKey("UUID");
 
                     b.ToTable("Events");
+                });
+
+            modelBuilder.Entity("t5_back.Models.EventTeam", b =>
+                {
+                    b.Property<Guid>("EventId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("TeamId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("EventId", "TeamId");
+
+                    b.HasIndex("TeamId");
+
+                    b.ToTable("EventTeams");
+                });
+
+            modelBuilder.Entity("t5_back.Models.Geometry", b =>
+                {
+                    b.Property<Guid>("UUID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT")
+                        .HasJsonPropertyName("uuid");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("TEXT")
+                        .HasJsonPropertyName("created");
+
+                    b.Property<Guid>("EventId")
+                        .HasColumnType("TEXT")
+                        .HasJsonPropertyName("eventId");
+
+                    b.Property<string>("GeoJsonString")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("Modified")
+                        .HasColumnType("TEXT")
+                        .HasJsonPropertyName("modified");
+
+                    b.Property<string>("PropertiesString")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT")
+                        .HasJsonPropertyName("type");
+
+                    b.HasKey("UUID");
+
+                    b.HasIndex("EventId");
+
+                    b.ToTable("Geometries");
                 });
 
             modelBuilder.Entity("t5_back.Models.ImagePoint", b =>
@@ -87,6 +139,35 @@ namespace t5_back.Migrations
                     b.HasIndex("PointId");
 
                     b.ToTable("ImagePoints");
+                });
+
+            modelBuilder.Entity("t5_back.Models.Member", b =>
+                {
+                    b.Property<Guid>("UUID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(255)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("UUID");
+
+                    b.ToTable("Members");
                 });
 
             modelBuilder.Entity("t5_back.Models.Photo", b =>
@@ -130,7 +211,13 @@ namespace t5_back.Migrations
                     b.Property<Guid>("EventId")
                         .HasColumnType("TEXT");
 
+                    b.Property<Guid?>("EventUUID")
+                        .HasColumnType("TEXT");
+
                     b.Property<Guid?>("ImageId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("InstalledAt")
                         .HasColumnType("TEXT");
 
                     b.Property<bool>("IsValid")
@@ -148,13 +235,104 @@ namespace t5_back.Migrations
                     b.Property<int?>("Order")
                         .HasColumnType("INTEGER");
 
+                    b.Property<DateTime?>("RemovedAt")
+                        .HasColumnType("TEXT");
+
                     b.HasKey("UUID");
 
                     b.HasIndex("EquipmentId");
 
                     b.HasIndex("EventId");
 
+                    b.HasIndex("EventUUID");
+
                     b.ToTable("Points");
+                });
+
+            modelBuilder.Entity("t5_back.Models.Team", b =>
+                {
+                    b.Property<Guid>("UUID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TeamName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("TeamNumber")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("UUID");
+
+                    b.ToTable("Teams");
+                });
+
+            modelBuilder.Entity("t5_back.Models.TeamMember", b =>
+                {
+                    b.Property<Guid>("TeamId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("MemberId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("TeamId", "MemberId");
+
+                    b.HasIndex("MemberId");
+
+                    b.ToTable("TeamMembers");
+                });
+
+            modelBuilder.Entity("t5_back.Models.User", b =>
+                {
+                    b.Property<Guid>("UUID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Password")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("UUID");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("t5_back.Models.EventTeam", b =>
+                {
+                    b.HasOne("t5_back.Models.Event", "Event")
+                        .WithMany("EventTeams")
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("t5_back.Models.Team", "Team")
+                        .WithMany("EventTeams")
+                        .HasForeignKey("TeamId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Event");
+
+                    b.Navigation("Team");
+                });
+
+            modelBuilder.Entity("t5_back.Models.Geometry", b =>
+                {
+                    b.HasOne("t5_back.Models.Event", "Event")
+                        .WithMany()
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Event");
                 });
 
             modelBuilder.Entity("t5_back.Models.ImagePoint", b =>
@@ -184,14 +362,37 @@ namespace t5_back.Migrations
                         .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("t5_back.Models.Event", "Event")
-                        .WithMany("Points")
+                        .WithMany()
                         .HasForeignKey("EventId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("t5_back.Models.Event", null)
+                        .WithMany("Points")
+                        .HasForeignKey("EventUUID");
+
                     b.Navigation("Equipment");
 
                     b.Navigation("Event");
+                });
+
+            modelBuilder.Entity("t5_back.Models.TeamMember", b =>
+                {
+                    b.HasOne("t5_back.Models.Member", "Member")
+                        .WithMany("TeamMembers")
+                        .HasForeignKey("MemberId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("t5_back.Models.Team", "Team")
+                        .WithMany("TeamMembers")
+                        .HasForeignKey("TeamId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Member");
+
+                    b.Navigation("Team");
                 });
 
             modelBuilder.Entity("t5_back.Models.Equipment", b =>
@@ -201,7 +402,14 @@ namespace t5_back.Migrations
 
             modelBuilder.Entity("t5_back.Models.Event", b =>
                 {
+                    b.Navigation("EventTeams");
+
                     b.Navigation("Points");
+                });
+
+            modelBuilder.Entity("t5_back.Models.Member", b =>
+                {
+                    b.Navigation("TeamMembers");
                 });
 
             modelBuilder.Entity("t5_back.Models.Photo", b =>
@@ -212,6 +420,13 @@ namespace t5_back.Migrations
             modelBuilder.Entity("t5_back.Models.Point", b =>
                 {
                     b.Navigation("ImagePoints");
+                });
+
+            modelBuilder.Entity("t5_back.Models.Team", b =>
+                {
+                    b.Navigation("EventTeams");
+
+                    b.Navigation("TeamMembers");
                 });
 #pragma warning restore 612, 618
         }
