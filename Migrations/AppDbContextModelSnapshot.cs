@@ -223,6 +223,9 @@ namespace t5_back.Migrations
                     b.Property<int?>("Order")
                         .HasColumnType("INTEGER");
 
+                    b.Property<Guid?>("TeamId")
+                        .HasColumnType("TEXT");
+
                     b.Property<bool>("Validated")
                         .HasColumnType("INTEGER");
 
@@ -231,6 +234,8 @@ namespace t5_back.Migrations
                     b.HasIndex("EquipmentId");
 
                     b.HasIndex("EventId");
+
+                    b.HasIndex("TeamId");
 
                     b.ToTable("Points");
                 });
@@ -434,9 +439,15 @@ namespace t5_back.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("t5_back.Models.Team", "Team")
+                        .WithMany()
+                        .HasForeignKey("TeamId");
+
                     b.Navigation("Equipment");
 
                     b.Navigation("Event");
+
+                    b.Navigation("Team");
                 });
 
             modelBuilder.Entity("t5_back.Models.RoutePath", b =>

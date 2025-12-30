@@ -92,5 +92,28 @@ public class PointService : IPointService
         await _context.SaveChangesAsync();
         return count;
     }
+
+    public async Task<Point?> AssignTeamAsync(Guid pointId, Guid teamId)
+    {
+        var point = await _context.Points.FindAsync(pointId);
+        if (point == null) return null;
+
+        var team = await _context.Teams.FindAsync(teamId);
+        if (team == null) return null;
+
+        point.TeamId = teamId;
+        await _context.SaveChangesAsync();
+        return point;
+    }
+
+    public async Task<Point?> UnassignTeamAsync(Guid pointId)
+    {
+        var point = await _context.Points.FindAsync(pointId);
+        if (point == null) return null;
+
+        point.TeamId = null;
+        await _context.SaveChangesAsync();
+        return point;
+    }
 }
 

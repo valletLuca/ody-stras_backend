@@ -32,6 +32,8 @@ public class Point
     
     public Guid? EquipmentId { get; set; }
     
+    public Guid? TeamId { get; set; }
+    
     [ForeignKey("EventId")]
     [JsonIgnore]
     public Event? Event { get; set; }
@@ -39,6 +41,10 @@ public class Point
     [ForeignKey("EquipmentId")]
     [JsonIgnore]
     public Equipment? Equipment { get; set; }
+    
+    [ForeignKey("TeamId")]
+    [JsonIgnore]
+    public Team? Team { get; set; }
     
     [JsonIgnore]
     public ICollection<Picture>? Pictures { get; set; }

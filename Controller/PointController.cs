@@ -73,4 +73,25 @@ public class PointController : ControllerBase
         var count = await _pointService.DeleteAllAsync();
         return Ok(new { deletedCount = count });
     }
+
+    [HttpPut("{pointId}/assign-team")]
+    public async Task<ActionResult<Point>> AssignTeam(Guid pointId, [FromBody] AssignTeamRequest request)
+    {
+        var updated = await _pointService.AssignTeamAsync(pointId, request.TeamId);
+        if (updated == null) return NotFound();
+        return Ok(updated);
+    }
+
+    [HttpPut("{pointId}/unassign-team")]
+    public async Task<ActionResult<Point>> UnassignTeam(Guid pointId)
+    {
+        var updated = await _pointService.UnassignTeamAsync(pointId);
+        if (updated == null) return NotFound();
+        return Ok(updated);
+    }
+}
+
+public class AssignTeamRequest
+{
+    public Guid TeamId { get; set; }
 }
