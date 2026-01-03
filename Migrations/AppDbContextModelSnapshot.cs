@@ -214,6 +214,9 @@ namespace t5_back.Migrations
                     b.Property<Guid>("EventId")
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("IsPointOfInterest")
+                        .HasColumnType("INTEGER");
+
                     b.Property<float>("Latitude")
                         .HasColumnType("REAL");
 
