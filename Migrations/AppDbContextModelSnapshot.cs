@@ -167,12 +167,17 @@ namespace t5_back.Migrations
                         .IsRequired()
                         .HasColumnType("BLOB");
 
-                    b.Property<Guid>("PointId")
+                    b.Property<Guid?>("PointId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("SecurityZoneId")
                         .HasColumnType("TEXT");
 
                     b.HasKey("UUID");
 
                     b.HasIndex("PointId");
+
+                    b.HasIndex("SecurityZoneId");
 
                     b.ToTable("Pictures");
                 });
@@ -278,6 +283,9 @@ namespace t5_back.Migrations
                 {
                     b.Property<Guid>("UUID")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Comment")
                         .HasColumnType("TEXT");
 
                     b.Property<Guid>("EquipmentId")
@@ -404,10 +412,15 @@ namespace t5_back.Migrations
                     b.HasOne("t5_back.Models.Point", "Point")
                         .WithMany("Pictures")
                         .HasForeignKey("PointId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("t5_back.Models.SecurityZone", "SecurityZone")
+                        .WithMany("Pictures")
+                        .HasForeignKey("SecurityZoneId");
 
                     b.Navigation("Point");
+
+                    b.Navigation("SecurityZone");
                 });
 
             modelBuilder.Entity("t5_back.Models.Planning", b =>
@@ -537,6 +550,8 @@ namespace t5_back.Migrations
             modelBuilder.Entity("t5_back.Models.SecurityZone", b =>
                 {
                     b.Navigation("Actions");
+
+                    b.Navigation("Pictures");
                 });
 
             modelBuilder.Entity("t5_back.Models.Team", b =>
