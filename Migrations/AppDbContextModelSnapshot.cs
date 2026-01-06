@@ -304,10 +304,16 @@ namespace t5_back.Migrations
                     b.Property<DateTime>("InstallationDate")
                         .HasColumnType("TEXT");
 
+                    b.Property<Guid?>("InstallationTeamId")
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("Quantity")
                         .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("RemovalDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("RemovalTeamId")
                         .HasColumnType("TEXT");
 
                     b.HasKey("UUID");
@@ -315,6 +321,10 @@ namespace t5_back.Migrations
                     b.HasIndex("EquipmentId");
 
                     b.HasIndex("EventId");
+
+                    b.HasIndex("InstallationTeamId");
+
+                    b.HasIndex("RemovalTeamId");
 
                     b.ToTable("SecurityZones");
                 });
@@ -415,11 +425,12 @@ namespace t5_back.Migrations
                     b.HasOne("t5_back.Models.Point", "Point")
                         .WithMany("Pictures")
                         .HasForeignKey("PointId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("t5_back.Models.SecurityZone", "SecurityZone")
                         .WithMany("Pictures")
-                        .HasForeignKey("SecurityZoneId");
+                        .HasForeignKey("SecurityZoneId")
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.Navigation("Point");
 
@@ -480,9 +491,23 @@ namespace t5_back.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("t5_back.Models.Team", "InstallationTeam")
+                        .WithMany()
+                        .HasForeignKey("InstallationTeamId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("t5_back.Models.Team", "RemovalTeam")
+                        .WithMany()
+                        .HasForeignKey("RemovalTeamId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.Navigation("Equipment");
 
                     b.Navigation("Event");
+
+                    b.Navigation("InstallationTeam");
+
+                    b.Navigation("RemovalTeam");
                 });
 
             modelBuilder.Entity("t5_back.Models.Team", b =>
