@@ -141,6 +141,12 @@ namespace t5_back.Migrations
                     b.Property<DateTime>("EndDate")
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("MaxDurationMinutes")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("MinDurationMinutes")
+                        .HasColumnType("INTEGER");
+
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("TEXT");
 
