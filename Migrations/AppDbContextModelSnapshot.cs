@@ -263,9 +263,6 @@ namespace t5_back.Migrations
                     b.Property<Guid>("EventId")
                         .HasColumnType("TEXT");
 
-                    b.Property<float>("FastestEstimatedSpeed")
-                        .HasColumnType("REAL");
-
                     b.Property<string>("GeoJson")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -274,9 +271,6 @@ namespace t5_back.Migrations
                         .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
-
-                    b.Property<float>("SlowestEstimatedSpeed")
-                        .HasColumnType("REAL");
 
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("TEXT");
