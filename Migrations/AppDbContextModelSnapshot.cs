@@ -141,6 +141,12 @@ namespace t5_back.Migrations
                     b.Property<DateTime>("EndDate")
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("MaxDurationMinutes")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("MinDurationMinutes")
+                        .HasColumnType("INTEGER");
+
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("TEXT");
 
@@ -167,12 +173,17 @@ namespace t5_back.Migrations
                         .IsRequired()
                         .HasColumnType("BLOB");
 
-                    b.Property<Guid>("PointId")
+                    b.Property<Guid?>("PointId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("SecurityZoneId")
                         .HasColumnType("TEXT");
 
                     b.HasKey("UUID");
 
                     b.HasIndex("PointId");
+
+                    b.HasIndex("SecurityZoneId");
 
                     b.ToTable("Pictures");
                 });
@@ -208,6 +219,9 @@ namespace t5_back.Migrations
 
                     b.Property<Guid>("EventId")
                         .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsPointOfInterest")
+                        .HasColumnType("INTEGER");
 
                     b.Property<float>("Latitude")
                         .HasColumnType("REAL");
@@ -249,9 +263,6 @@ namespace t5_back.Migrations
                     b.Property<Guid>("EventId")
                         .HasColumnType("TEXT");
 
-                    b.Property<float>("FastestEstimatedSpeed")
-                        .HasColumnType("REAL");
-
                     b.Property<string>("GeoJson")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -260,9 +271,6 @@ namespace t5_back.Migrations
                         .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
-
-                    b.Property<float>("SlowestEstimatedSpeed")
-                        .HasColumnType("REAL");
 
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("TEXT");
@@ -280,6 +288,9 @@ namespace t5_back.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Comment")
+                        .HasColumnType("TEXT");
+
                     b.Property<Guid>("EquipmentId")
                         .HasColumnType("TEXT");
 
@@ -293,10 +304,16 @@ namespace t5_back.Migrations
                     b.Property<DateTime>("InstallationDate")
                         .HasColumnType("TEXT");
 
+                    b.Property<Guid?>("InstallationTeamId")
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("Quantity")
                         .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("RemovalDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("RemovalTeamId")
                         .HasColumnType("TEXT");
 
                     b.HasKey("UUID");
@@ -304,6 +321,10 @@ namespace t5_back.Migrations
                     b.HasIndex("EquipmentId");
 
                     b.HasIndex("EventId");
+
+                    b.HasIndex("InstallationTeamId");
+
+                    b.HasIndex("RemovalTeamId");
 
                     b.ToTable("SecurityZones");
                 });
@@ -404,10 +425,16 @@ namespace t5_back.Migrations
                     b.HasOne("t5_back.Models.Point", "Point")
                         .WithMany("Pictures")
                         .HasForeignKey("PointId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("t5_back.Models.SecurityZone", "SecurityZone")
+                        .WithMany("Pictures")
+                        .HasForeignKey("SecurityZoneId")
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.Navigation("Point");
+
+                    b.Navigation("SecurityZone");
                 });
 
             modelBuilder.Entity("t5_back.Models.Planning", b =>
@@ -464,9 +491,23 @@ namespace t5_back.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("t5_back.Models.Team", "InstallationTeam")
+                        .WithMany()
+                        .HasForeignKey("InstallationTeamId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("t5_back.Models.Team", "RemovalTeam")
+                        .WithMany()
+                        .HasForeignKey("RemovalTeamId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.Navigation("Equipment");
 
                     b.Navigation("Event");
+
+                    b.Navigation("InstallationTeam");
+
+                    b.Navigation("RemovalTeam");
                 });
 
             modelBuilder.Entity("t5_back.Models.Team", b =>
@@ -537,6 +578,8 @@ namespace t5_back.Migrations
             modelBuilder.Entity("t5_back.Models.SecurityZone", b =>
                 {
                     b.Navigation("Actions");
+
+                    b.Navigation("Pictures");
                 });
 
             modelBuilder.Entity("t5_back.Models.Team", b =>
