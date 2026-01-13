@@ -144,6 +144,9 @@ namespace t5_back.Migrations
                     b.Property<DateTime>("EndDate")
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("MaxDurationMinutes")
                         .HasColumnType("INTEGER");
 
